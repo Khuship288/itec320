@@ -1,4 +1,9 @@
 const SQUARE_COUNT=3;
+const TIMER_SPEED =100;
+const SPEED=20;
+
+const box = document.querySelector("#box");
+//First Square
 const firstSquare= document.querySelector("#square");
 
 firstSquare.style.left="225px"; //width/2 - bowwidth/2
@@ -8,6 +13,21 @@ firstSquare.addEventListener("click", ()=>{
     alert("OMG YOU CLCIKED ME");
 });
 
+function getRandomColor(){
+    let letters = "0123456789ABCDEF";
+    let color = "#";
+
+    for (let i=0; i<6; i++){
+        color += letters[Math.floor(Math.random()* 16)];
+    }
+    return color;
+}
+
+firstSquare.addEventListener("mouseover", () => {
+    firstSquare.style.backgroundColor = getRandomColor();
+});
+
+// All other Squares
 for(let i=0; i<SQUARE_COUNT; i++){
     let square= document.createElement("img");
     square.src="laughing_man.jpg";
@@ -15,6 +35,43 @@ for(let i=0; i<SQUARE_COUNT; i++){
     square.className="square";
     square.style.left="225px";
     square.style.top="175px";
-    box.appendChild(square);
 
+    square.addEventListener("mouseover",() => {
+        square.src= "orochimaru.jpg";
+    });
+
+    square.addEventListener("mouseout", () => {
+        square.src = "laughing_man.jpg";
+    });
+
+    box.appendChild(square);
 }
+
+Array.from(box.children).forEach(
+    (element) =>{
+        let dx = SPEED *(Math.random()*2-1);
+        let dy = SPEED *(Math.random()*2-1);
+        let x = parseInt(element.style.left);
+        let y = parseInt(element.style.top);
+        setInterval(()=>{
+            x = x+dx;
+            y = y+dy;
+
+            if(x<=0 || x>=444){
+                dx= -dx;
+
+                element.style.backgroundColor= getRandomColor();
+                element.style.borderColor= getRandomColor();
+            }
+            if (y<= 0 || y>=344){
+                dy= -dy;
+
+                element.style.backgroundColor= getRandomColor();
+                element.style.borderColor= getRandomColor();
+    
+            }
+            element.style.left = x+"px";
+            element.style.top = y+"px";
+        },TIMER_SPEED);
+    }
+);
